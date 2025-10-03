@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPlanner - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="img/logoplanner.png" alt="UPlanner Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#"><img src="img/logoperfil.png" alt="Perfil" style="width:24px;"></a></li>
+        <li><a href="#"><img src="img/logotarea.png" alt="Tareas" style="width:24px;"></a></li>
+        <li><a href="#"><img src="img/mensaje.l.png" alt="Mensajes" style="width:24px;"></a></li>
+      </ul>
+    </nav>
+    <div class="footer-logo">
+      <img src="img/mascota.png" alt="Mascota">
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <header class="main-header">
+      <img src="" alt="UPlanner Título" class="main-title-img">
+    </header>
+
+    <section class="dashboard">
+      <!-- Progreso -->
+      <div class="progress-section">
+        <h2>MIS CURSOS</h2>
+        <span class="progress-label">PROGRESO</span>
+        <div class="progress-bar-bg">
+          <img src="img/progress-bg.png" alt="Fondo Progreso" class="progress-bg-img">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 30%;"></div>
+            <img src="img/mascota.png" alt="Mascota Progreso" class="progress-mascot">
+            <img src="img/trofeo.png" alt="Trofeo" class="progress-trophy">
+          </div>
+        </div>
+        <div class="progress-stats">
+          <div>3/7 Cursos</div>
+          <div>30/70 quizzes</div>
+          <div>2 prototypes</div>
+          <div>2 hours learning</div>
+        </div>
+      </div>
+
+      <!-- Calendario -->
+      <div class="calendar-section">
+        <h2>CALENDARIO</h2>
+        <div class="calendar">
+          <header>
+            <h3>SEPTIEMBRE</h3>
+          </header>
+          <table>
+            <thead>
+              <tr>
+                <th>LU</th><th>MA</th><th>MI</th><th>JU</th><th>VI</th><th>SA</th><th>DO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+              <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+              <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+              <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+              <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="calendar-events">
+            <div class="event yellow">Próxima clase: Derivadas</div>
+            <div class="event green">Examen Parcial Matemáticas I</div>
+            <div class="event blue">Taller de debugging mañana</div>
+            <div class="event pink">Proyecto Final Programación Avanzada</div>
+          </div>
+          <img src="img/logo-udem.png" alt="Universidad de Medellín" class="calendar-logo">
+        </div>
+      </div>
+    </section>
+
+    <!-- Cursos inscritos -->
+    <section class="courses">
+        <div class="tab-cursos"></div>
+          <h2>Mis Cursos</h2>
+          <form id="form-agregar-curso"></form>
+            <input type="text" id="nuevo-curso" placeholder="Nombre del curso" required>
+            <button type="submit">Agregar</button>
+        </form>
+        <ul id="lista-cursos"></ul>
+        </ul>
+        </div>
+</section>
+
+<script>
+  // JS para agregar y eliminar cursos  
+  const form = document.getElementById('form-agregar-curso');
+  const input = document.getElementById('nuevo-curso'); //Terminar funcionalidad
+  const lista = document.getElementById('lista-cursos');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (input.value.trim() === '') return;
+    const li = document.createElement('li');
+    li.textContent = input.value;
+    const btn = document.createElement('button');
+    btn.textContent = 'Eliminar';
+    btn.onclick = () => li.remove();
+    li.appendChild(btn);
+    lista.appendChild(li);
+    input.value = '';
+  });
+</script>
+
+  

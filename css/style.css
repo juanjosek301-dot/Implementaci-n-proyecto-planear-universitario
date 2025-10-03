@@ -1,0 +1,169 @@
+/*=====================================
+1. RESET BÁSICO Y VARIABLES GLOBALES
+======================================*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Variables CSS para los colores principales de U Planner */
+:root {
+    /* Colores Corporativos */
+    --color-primary-um: #CC0033; /* Rojo Principal (INICIAR SESIÓN, logo) */
+    --color-secondary-planner: #5D5D99; /* Púrpura Oscuro (Inputs, Botón Registrarse) */
+    --color-background-app: #F5F5F5; /* Gris claro para fondos de contenido (dashboard) */
+    
+    /* Tipografía y Elementos */
+    --color-text-dark: #333333;
+    --color-text-light: #FFFFFF;
+    --border-radius-base: 8px;
+    --font-family-base: 'Arial', sans-serif; 
+}
+
+body {
+    font-family: var(--font-family-base);
+    color: var(--color-text-dark);
+}
+
+/*=====================================
+2. ESTILOS DE LA PÁGINA DE LOGIN
+======================================*/
+
+/* Contenedor Principal de la Página */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    
+    /* Fondo con Imagen y Efecto Púrpura */
+    background-image: url('../img/MacBook Pro 16_ - 2 (1).png'); /* ASEGÚRATE DE TENER ESTA IMAGEN EN 'img/' */
+    background-size: cover;
+    background-position: center;
+    
+    /* Aplica el filtro púrpura semitransparente con blending */
+    background-color: rgba(100, 100, 200, 0.4);
+    background-blend-mode: multiply;
+}
+
+/* La Caja de Login (El formulario centrado) */
+.login-box {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    padding: 40px 30px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px; /* Ancho similar al de tu diseño */
+    text-align: center;
+    backdrop-filter: blur(5px); /* Efecto de cristal esmerilado */
+}
+
+/* Encabezado: Logo y Título U PLANNER */
+.login-header img {
+    width: 80px; 
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.login-header h1 {
+    font-size: 2.2em;
+    color: var(--color-primary-um);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Campos de Formulario */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    background-color: var(--color-secondary-planner);
+    color: var(--color-text-light);
+    font-size: 1em;
+}
+
+.login-form input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Enlace Olvidé Contraseña */
+.forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 0.9em;
+    color: var(--color-secondary-planner);
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+/* Estilos Genéricos de Botones */
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Botón INICIAR SESIÓN (Rojo) */
+.btn-primary {
+    background-color: var(--color-primary-um);
+    color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+    background-color: #a3002a; /* Tono de rojo más oscuro */
+}
+
+/* Botón REGISTRARSE (Púrpura) */
+.btn-secondary {
+    background-color: var(--color-secondary-planner);
+    color: var(--color-text-light);
+    margin-bottom: 5px; 
+}
+
+.btn-secondary:hover {
+    background-color: #4b4b7a; /* Tono de púrpura más oscuro */
+}
+
+/* Pie de Página del Login */
+.login-footer p {
+    font-size: 0.8em;
+    color: #555;
+    margin-top: 25px;
+}
+
+/* Footer de información de la app (el que va en la parte inferior del fondo) */
+.app-info-footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: 0.85em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Para ocultar etiquetas para accesibilidad sin removerlas del DOM */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
