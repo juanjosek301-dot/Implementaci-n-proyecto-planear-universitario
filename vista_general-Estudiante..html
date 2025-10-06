@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UPlanner - Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/vista_general_Estudiante.css">
 </head>
 <body>
+  <script>
+    const usuario = JSON.parse(localStorage.getItem('usuarioActivo'));
+    if (!usuario || usuario.rol !== 'estudiante') {
+      window.location.href = 'index.html'; // Redirige si no hay sesión o si no es estudiante
+    }
+  </script>
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="logo">
@@ -84,35 +90,44 @@
     </section>
 
     <!-- Cursos inscritos -->
-    <section class="courses">
-        <div class="tab-cursos"></div>
-          <h2>Mis Cursos</h2>
-          <form id="form-agregar-curso"></form>
-            <input type="text" id="nuevo-curso" placeholder="Nombre del curso" required>
-            <button type="submit">Agregar</button>
-        </form>
-        <ul id="lista-cursos"></ul>
-        </ul>
-        </div>
+<section class="courses-section">
+  <h2>Mis Cursos</h2>
+  <form id="form-agregar-curso">
+      <input type="text" id="nuevo-curso" placeholder="Nombre del curso" required />
+      <button type="submit">Agregar</button>
+  </form>
+    <ul id="lista-cursos">
+      <!-- Aquí se agregarán los cursos dinámicamente -->
+    </ul>
 </section>
+</main>
 
 <script>
-  // JS para agregar y eliminar cursos  
-  const form = document.getElementById('form-agregar-curso');
-  const input = document.getElementById('nuevo-curso'); //Terminar funcionalidad
-  const lista = document.getElementById('lista-cursos');
 
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    if (input.value.trim() === '') return;
-    const li = document.createElement('li');
-    li.textContent = input.value;
-    const btn = document.createElement('button');
-    btn.textContent = 'Eliminar';
-    btn.onclick = () => li.remove();
-    li.appendChild(btn);
-    lista.appendChild(li);
-    input.value = '';
+    const form = document.getElementById('form-agregar-curso');
+    const input = document.getElementById('nuevo-curso');
+    const lista = document.getElementById('lista-cursos');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombreCurso = input.value.trim();
+      if (nombreCurso === '') return;
+
+      const li = document.createElement('li');
+      li.classList.add('curso-item');
+
+      const span = document.createElement('span');
+      span.textContent = nombreCurso;
+
+      const btn = document.createElement('button');
+      btn.textContent = 'Eliminar';
+      btn.classList.add('btn-eliminar');
+      btn.onclick = () => li.remove();
+
+      li.appendChild(span);
+      li.appendChild(btn);
+      lista.appendChild(li);
+      input.value = '';
   });
 </script>
 
