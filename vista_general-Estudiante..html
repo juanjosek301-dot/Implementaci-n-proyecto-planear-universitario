@@ -5,15 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UPlanner - Dashboard</title>
   <link rel="stylesheet" href="css/vista_general_Estudiante.css">
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
 </head>
 <body>
+  
   <script>
     const usuario = JSON.parse(localStorage.getItem('usuarioActivo'));
     if (!usuario || usuario.rol !== 'estudiante') {
       window.location.href = 'index.html'; // Redirige si no hay sesión o si no es estudiante
-    }
-  </script>
-  <!-- Sidebar -->
+    } else {
+
+    // Cambia el texto del h1 con el nombre real
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('bienvenida').textContent = `Bienvenido, ${usuario.nombre}`;
+    });
+  }
+</script>
+  <!-- barra opciones -->
   <aside class="sidebar">
     <div class="logo">
       <img src="img/logoplanner.png" alt="UPlanner Logo">
@@ -30,77 +40,28 @@
     </div>
   </aside>
 
-  <!-- Contenido principal -->
+  <!-- Bienvenida al usuario -->
   <main class="main-content">
     <header class="main-header">
-      <img src="" alt="UPlanner Título" class="main-title-img">
+      <h1 id="bienvenida">Bienvenido, [Nombre]</h1>
     </header>
 
-    <section class="dashboard">
-      <!-- Progreso -->
-      <div class="progress-section">
-        <h2>MIS CURSOS</h2>
-        <span class="progress-label">PROGRESO</span>
-        <div class="progress-bar-bg">
-          <img src="img/progress-bg.png" alt="Fondo Progreso" class="progress-bg-img">
-          <div class="progress-bar">
-            <div class="progress-fill" style="width: 30%;"></div>
-            <img src="img/mascota.png" alt="Mascota Progreso" class="progress-mascot">
-            <img src="img/trofeo.png" alt="Trofeo" class="progress-trophy">
-          </div>
-        </div>
-        <div class="progress-stats">
-          <div>3/7 Cursos</div>
-          <div>30/70 quizzes</div>
-          <div>2 prototypes</div>
-          <div>2 hours learning</div>
-        </div>
-      </div>
-
-      <!-- Calendario -->
-      <div class="calendar-section">
-        <h2>CALENDARIO</h2>
-        <div class="calendar">
-          <header>
-            <h3>SEPTIEMBRE</h3>
-          </header>
-          <table>
-            <thead>
-              <tr>
-                <th>LU</th><th>MA</th><th>MI</th><th>JU</th><th>VI</th><th>SA</th><th>DO</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
-              <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
-              <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
-              <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
-              <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td></tr>
-            </tbody>
-          </table>
-          <div class="calendar-events">
-            <div class="event yellow">Próxima clase: Derivadas</div>
-            <div class="event green">Examen Parcial Matemáticas I</div>
-            <div class="event blue">Taller de debugging mañana</div>
-            <div class="event pink">Proyecto Final Programación Avanzada</div>
-          </div>
-          <img src="img/logo-udem.png" alt="Universidad de Medellín" class="calendar-logo">
-        </div>
-      </div>
+    <section class="corses-section">
+      <h2>Mis Cursos</h2>
+      <form id="form-agregar-curso">
+        <input type="text" id="nuevo-curso" placeholder="Nombre del curso" required />
+        <button type="submit">Agregar curso</button>
+      </form>
+      <ul id="lista-cursos"></ul>
     </section>
 
-    <!-- Cursos inscritos -->
-<section class="courses-section">
-  <h2>Mis Cursos</h2>
-  <form id="form-agregar-curso">
-      <input type="text" id="nuevo-curso" placeholder="Nombre del curso" required />
-      <button type="submit">Agregar</button>
-  </form>
-    <ul id="lista-cursos">
-      <!-- Aquí se agregarán los cursos dinámicamente -->
-    </ul>
-</section>
-</main>
+    <section class="activities-section">
+      <h2>Actividades del curso</h2>
+      <ul id="lista-actividades">
+        <!-- Aquí se mostrarán las actividades del curso seleccionado -->
+      </ul>
+    </section>
+
 
 <script>
 
