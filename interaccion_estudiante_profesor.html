@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interacción Estudiante-Profesor</title>
+  <link rel="stylesheet" href="css/interaccion_estudiante_profesor.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">UPlanner</div>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Mis Cursos</a></li>
+        <li><a href="#">Mensajes</a></li>
+      </ul>
+    </nav>
+    <button id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main class="main-content">
+    <h1>Interacción Académica</h1>
+
+    <section class="info-usuario">
+      <h2>Estudiante: Juan Pérez</h2>
+      <p>Curso: Matemáticas I</p>
+    </section>
+
+    <section class="historial-mensajes">
+      <h2>Historial de Mensajes</h2>
+      <div id="chat-box">
+        <!-- Mensajes simulados -->
+        <div class="mensaje profesor">📢 Profesor: Recuerda entregar la tarea antes del viernes.</div>
+        <div class="mensaje estudiante">✅ Juan: Gracias, ya estoy trabajando en ella.</div>
+      </div>
+    </section>
+
+    <section class="nuevo-mensaje">
+      <h2>Enviar Mensaje</h2>
+      <form id="form-mensaje">
+        <textarea id="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="interaccion.js"></script>
+</body>
+</html>

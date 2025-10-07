@@ -1,0 +1,167 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+  color: #333;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #b30000;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 12px;
+}
+
+.sidebar nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 6px;
+  display: block;
+  border-radius: 4px;
+}
+
+.sidebar nav ul li a:hover {
+  background-color: #cc0000;
+}
+
+#cerrar-sesion {
+  background-color: white;
+  color: #b30000;
+  border: 1.5px solid #b30000;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+#cerrar-sesion:hover {
+  background-color: #b30000;
+  color: white;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.main-content h1 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #b30000;
+}
+
+/* Secciones */
+section {
+  margin-bottom: 30px;
+}
+
+section h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #b30000;
+}
+
+/* Info usuario */
+.info-usuario p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Historial de mensajes */
+#chat-box {
+  background-color: #fff5f5;
+  padding: 15px;
+  border-radius: 6px;
+  border-left: 4px solid #b30000;
+  font-size: 0.95rem;
+}
+
+.mensaje {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  line-height: 1.4;
+  max-width: 80%;
+}
+
+.mensaje.profesor {
+  background-color: #fceaea;
+  border-left: 3px solid #b30000;
+}
+
+.mensaje.estudiante {
+  background-color: #eaf4ff;
+  border-left: 3px solid #5b9df2;
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Nuevo mensaje */
+#form-mensaje {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  padding: 10px;
+  font-size: 0.95rem;
+  border: 2px solid #a3c9f7;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #333;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #5b9df2;
+}
+
+button[type="submit"] {
+  background-color: #b30000;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #cc0000;
+}

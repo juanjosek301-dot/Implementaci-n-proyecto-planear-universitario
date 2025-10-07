@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPlanner - Vista Profesor</title>
+  <link rel="stylesheet" href="css/vista_general_Profesor.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">UPlanner</div>
+    <nav>
+      <ul>
+        <li><a href="#"><i class="icon-user"></i> Perfil</a></li>
+        <li><a href="#"><i class="icon-book"></i> Cursos</a></li>
+        <li><a href="#"><i class="icon-chat"></i> Mensajes</a></li>
+      </ul>
+    </nav>
+    <div class="mascota">Mascota</div>
+    <button id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main class="main-content">
+    <h1 id="bienvenida">Bienvenido, Profesor</h1>
+
+    <section class="mis-cursos">
+      <h2>Mis Cursos</h2>
+      <ul id="lista-cursos">
+        <!-- Cursos impartidos por el profesor -->
+      </ul>
+    </section>
+
+    <section class="estudiantes-curso">
+      <h2>Estudiantes del Curso</h2>
+      <select id="selector-curso">
+        <option value="">Selecciona un curso</option>
+        <!-- Opciones dinámicas -->
+      </select>
+      <ul id="lista-estudiantes">
+        <!-- Lista de estudiantes con rendimiento -->
+      </ul>
+    </section>
+
+    <section class="recomendaciones">
+      <h2>Recomendaciones Académicas</h2>
+      <div id="panel-recomendaciones">
+        <!-- Recomendaciones generadas por IA -->
+      </div>
+    </section>
+  </main>
+
+  <script src="dashboard-profesor.js"></script>
+</body>
+</html>
